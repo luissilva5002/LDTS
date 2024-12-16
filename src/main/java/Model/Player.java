@@ -1,11 +1,13 @@
 package Model;
 
 import Controller.PlayerController;
+
+import java.io.IOException;
 import java.util.List;
 
 public class Player {
     private final String name;
-    public int position;
+    public int position_index;
 
 
     private List<Property> Properties;
@@ -19,12 +21,12 @@ public class Player {
 
 
 
-    public void rollDice() {
+    public void rollDice() throws IOException {
         PlayerController.rollDice(this);
     }
 
     public void buyProperty() {
-        PlayerController.buyProperty(this, position);
+        PlayerController.buyProperty(this, position_index);
     }
 
 
@@ -67,5 +69,13 @@ public class Player {
 
     public void setBankrupt(boolean bankrupt){
         this.bankrupt = bankrupt;
+    }
+
+    public int getPosition_index() {
+        return position_index;
+    }
+
+    public void setPosition_index(int position) {
+        this.position_index = position;
     }
 }

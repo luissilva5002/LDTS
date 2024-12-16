@@ -1,15 +1,20 @@
 package Model;
-import com.googlecode.lanterna.TextColor;
-import java.util.List;
+
+
+import Controller.PawnController;
+
+import java.io.IOException;
 
 public class Pawn{
-    protected TextColor.RGB color;
-    protected int x,y;
+    Player player;
+    int steps;
 
-    void drawPawn(int getPositionsPawnX, int getPositionsPawnY, TextColor.RGB color) {
-        List<List<String>> drawingMatrix;
+    Pawn(Player player, int steps){
+        this.player = player;
+        this.steps = steps;
     }
-    void removePawn(int getPositionsPawn, int getPositionsPawnY) {
-        List<List<String>> emptyMatrix;
+
+    public void move() throws IOException {
+        PawnController.move(steps, player);
     }
 }

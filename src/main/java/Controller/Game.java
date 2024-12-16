@@ -17,6 +17,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 
+import static Controller.DiceController.pawn;
+
 public class Game {
     private static final String FILE_PATH = "src/main/java/Assets/board.txt"; // Path to the board text file
     private static final int BOARD_WIDTH = 110; // Width of the board display
@@ -33,6 +35,7 @@ public class Game {
     private PropertyController propCTRL;
     private TurnController turnCTRL;
     private CellManager cellCTRL;
+    private PawnController pawnCTRL;
 
     public Game() {
         try {
@@ -54,9 +57,10 @@ public class Game {
             view = new InitializerView(display, board, screen);
 
             // Initialize the singleton classes
-            diceCTRL = new DiceController(display);
+            //diceCTRL = new DiceController(display, pawn);
             propCTRL = new PropertyController();
             cellCTRL = new CellManager();
+            pawnCTRL = new PawnController(display);
 
             turnCTRL = new TurnController(display, screen, diceCTRL, propCTRL, cellCTRL);
 

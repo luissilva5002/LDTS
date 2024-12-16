@@ -1,19 +1,24 @@
 package Controller;
 
 import Model.Dice;
+import Model.Pawn;
 import View.DiceView;
 import View.Display;
+
+import java.io.IOException;
 
 public class DiceController {
     static boolean doubles;
     private static final Dice dice = new Dice();
     private static DiceView view;
+    static Pawn pawn;
 
-    public DiceController(Display display) {
+    public DiceController(Display display, Pawn pawn) {
         this.view = new DiceView(display);
+        this.pawn = pawn;
     }
 
-    public static int rollDices() {
+    public static int rollDices() throws IOException {
         int finalDice1;
         int finalDice2;
 
@@ -32,6 +37,8 @@ public class DiceController {
         finalDice2 = dice.random.nextInt(6) + 1;
 
         doubles = (finalDice1 == finalDice2);
+
+        pawn.move();
 
         return finalDice1 + finalDice2;
     }

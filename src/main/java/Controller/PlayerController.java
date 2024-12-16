@@ -2,13 +2,15 @@ package Controller;
 
 import Model.Player;
 
+import java.io.IOException;
+
 //Todo: End turn in line 32
 
 public class PlayerController {
     private static int consecutiveRolls = 0;
     private static int consecutiveDoubles = 0;
 
-    public static void rollDice(Player player) {
+    public static void rollDice(Player player) throws IOException {
 
         if (player.getState()){
             if (consecutiveRolls != 3){
@@ -25,8 +27,8 @@ public class PlayerController {
             }
         } else {
             int steps = DiceController.rollDices();
-            //pawn.move(steps)
-            player.position += steps;
+            //pawn.move(steps, player)
+            //player.position += steps;
         }
 
     }

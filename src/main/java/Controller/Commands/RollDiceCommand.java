@@ -11,7 +11,7 @@ public class RollDiceCommand implements Command {
         this.player = player;
     }
 
-    public void execute() {
+    public void execute() throws IOException {
         player.rollDice();
     }
 
