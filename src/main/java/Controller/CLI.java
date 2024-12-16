@@ -1,11 +1,15 @@
 package Controller;
 import Controller.Commands.*;
+import Model.Cell;
 import Model.Player;
+import Model.Property;
 import View.Display;
 import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -16,12 +20,17 @@ public class CLI {
     private final Screen screen;
     private final Player player;
 
+    private final CellManager cellCTRL;
+
     private boolean diceRolled = false;
+    private boolean canBuy = false;
 
     public CLI(Player player, Display display, Screen screen, CellManager cellCTRL) {
         this.display = display;
-        this.screen = screen; // Initialize the screen field
+        this.screen = screen;
         this.player = player;
+
+        this.cellCTRL = cellCTRL;
 
         //Initialize all the commands
         this.commands = new HashMap<>();
@@ -29,6 +38,28 @@ public class CLI {
         commands.put("roll", new RollDiceCommand(player));
         commands.put("buy -house", new BuyHouseCommand(player));
         commands.put("player -state", new GetPlayerStateCommand(player));
+    }
+
+    private void handleRentOrBuy(){
+        int index = player.position;
+        Map<Cell, Player> cellsMap = cellCTRL.cell.getCells();
+
+        //Access the Hashmap
+        List<Map.Entry<Cell, Player>> cells = new ArrayList<>(cellsMap.entrySet());
+        Map.Entry<Cell, Player> entry = cells.get(index);
+        Cell key = entry.getKey();
+        Player value = entry.getValue();
+
+        //Check if the cell is a property
+        if (key instanceof Property){
+            //if there is no owner player can buy
+            if (value!= null){
+                canBuy = true;
+            } else {
+                //value.deposit(((Property) key).getRent());
+                //player.withdraw(((Property) key).getRent());
+            }
+        }
     }
 
     public void run() throws IOException {
@@ -54,7 +85,7 @@ public class CLI {
                         break;
 
                     case "buy -property":
-                        if (diceRolled) {
+                        if (diceRolled && canBuy) {
                             processInput("buy -property");
                         } else {
                             display.showMessage("You need to roll the dice before you can buy a property", 1, 18);
@@ -64,6 +95,7 @@ public class CLI {
                     case "roll":
                         processInput("roll");
                         diceRolled = true;
+                        handleRentOrBuy();
                         break;
 
                     case "buy -house":

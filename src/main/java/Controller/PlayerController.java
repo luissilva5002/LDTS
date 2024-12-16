@@ -32,6 +32,11 @@ public class PlayerController {
     }
 
     public static void buyProperty(Player player, int position) {
+        /*
+        int privce =prop.price;
+        player.withdraw(price);
+        player.addprop(prop);
+         */
     }
 
     public static void buyHouse(Player player) {

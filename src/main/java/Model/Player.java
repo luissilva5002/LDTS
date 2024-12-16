@@ -1,10 +1,6 @@
 package Model;
 
-import Controller.CellManager;
-import Controller.DiceController;
 import Controller.PlayerController;
-import Controller.PropertyController;
-
 import java.util.List;
 
 public class Player {
